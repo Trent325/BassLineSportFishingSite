@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Layout.astro';import crew from '../data/crew.json';
+---
+<Layout title="Meet the Crew" description="Meet Captain Bill, Captain Willy and the BassLines mates who bring New Jersey fishing experience to every charter."><section class="page-intro section"><p class="eyebrow">THE PEOPLE BEHIND THE FISH STORIES</p><h1>Welcome aboard.</h1><p>A father-and-son team. A crew that loves the water.<br/>And a shared goal: a great day of fishing.</p></section><section class="section crew-grid">{crew.map(c=><article><img src={`/images/${c.image.split('.')[0]}.webp`} alt={c.name} width="900" height="1100" loading="lazy"/><h2>{c.name}</h2><p>{c.bio}</p></article>)}</section></Layout>

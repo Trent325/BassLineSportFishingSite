@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="On the Water" description="Explore real catches and days on the water with BassLines Sport Fishing in New Jersey."><section class="page-intro section"><p class="eyebrow">A FEW DAYS WORTH REMEMBERING</p><h1>Saltwater memories.</h1><p>Real trips. Real catches. Your next day could be here.</p></section><section class="section gallery">{Array.from({length:24},(_,i)=>i+1).map(n=><a href={`/images/Gallery${n}.webp`} aria-label={`View fishing photo ${n}`}><img src={`/images/Gallery${n}.webp`} alt={`BassLines fishing trip photo ${n}`} width="900" height="1100" loading="lazy"/></a>)}</section></Layout>

@@ -1,0 +1,15 @@
+---
+import '../styles/global.css';
+interface Props {title:string;description:string;}
+const {title,description}=Astro.props;
+const links=[['/','Home'],['/Charters','Charters'],['/AboutUs','The boat'],['/Crew','The crew'],['/Trips','On the water']];
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{title} | BassLines Sport Fishing</title><meta name="description" content={description}/><meta property="og:title" content={`${title} | BassLines Sport Fishing`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="theme-color" content="#102d38"/><link rel="icon" href="/favicon.svg"/></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">NEW JERSEY CHARTER FISHING <span>Raritan Bay & Point Pleasant</span></div>
+<header><a class="brand" href="/" aria-label="BassLines Sport Fishing home"><span class="brand-name">BASSLINES<span class="brand-wave"> ≋</span></span><span class="brand-sub">SPORT FISHING</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation">{links.map(([url,label])=><a href={url} aria-current={Astro.url.pathname===url?'page':undefined}>{label}</a>)}<a class="button small" href="tel:+12019066847">Call to book</a></nav></header>
+<main id="main"><slot/></main>
+<section class="booking"><div><p class="eyebrow">LET’S GET YOU ON THE WATER</p><h2>Your next fish story<br/>starts here.</h2><p>Tell us your dates, your crew, and what you want to catch.<br/>We’ll help you choose the right trip.</p></div><div class="booking-actions"><a class="button light" href="tel:+12019066847">Call (201) 906-6847</a><span>Speak directly with the BassLines crew</span></div></section>
+<footer><a class="brand" href="/"><span class="brand-name">BASSLINES ≋</span><span class="brand-sub">SPORT FISHING</span></a><p>Good people. Open water. Jersey Shore fishing.</p><div><a href="https://www.instagram.com/basslines.sportfishing/">Instagram</a><a href="https://www.facebook.com/Basslines.Sportfishing.charters/">Facebook</a><a href="tel:+12019066847">Contact</a></div><small>© {new Date().getFullYear()} BassLines Sport Fishing</small></footer>
+<script>const button=document.querySelector<HTMLButtonElement>('.menu-toggle');const nav=document.querySelector('nav');button?.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));nav?.classList.toggle('open',open);});document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&button?.getAttribute('aria-expanded')==='true'){button.setAttribute('aria-expanded','false');nav?.classList.remove('open');button.focus();}});</script>
+</body></html>
