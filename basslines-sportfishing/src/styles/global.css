@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .hero>video{width:100%;height:100%;object-fit:cover}.trip-subtitle{font-size:1.4rem;margin:24px 0 14px;letter-spacing:-.02em}.section-heading>p{max-width:540px}.price-row strong{font-size:1.5rem}
+
+.brand-logo{width:180px;height:100px;object-fit:contain}.brand{flex-shrink:0}header{padding-top:10px;padding-bottom:10px}@media(max-width:760px){.brand-logo{width:145px;height:80px}}
